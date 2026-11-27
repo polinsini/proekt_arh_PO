@@ -15,6 +15,9 @@ services:
     environment:
       PG_DSN: ${PG_DSN:-postgresql://admin:admin@practice01-postgres:5432/practice_db}
       ES_URL: ${ES_URL:-http://practice01-elasticsearch:9200}
+      NEO4J_URL: ${NEO4J_URL:-bolt://practice01-neo4j:7687}
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-mysecretpassword}
       REDIS_URL: ${REDIS_URL:-redis://:mypassword@practice01-redis:6379/0}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Set INTERNAL_TOKEN in .env}
     networks: [default, db]
