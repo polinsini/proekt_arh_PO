@@ -1,0 +1,23 @@
+services:
+  gateway:
+    build: ./gateway
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8020}:8000"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      DEMO_USER: ${DEMO_USER:-student}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in .env}
+      LAB3_URL: http://lab3:8003
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Set INTERNAL_TOKEN in .env}
+    depends_on: [lab3]
+    networks: [default, db]
+  lab3:
+    build: ./lab3
+    environment:
+      PG_DSN: ${PG_DSN:?Set PG_DSN in .env}
+      ES_URL: ${ES_URL:-http://practice01-elasticsearch:9200}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Set INTERNAL_TOKEN in .env}
+    networks: [default, db]
+networks:
+  db:
+    external: true
+    name: ${DB_NETWORK:?Set DB_NETWORK in .env}

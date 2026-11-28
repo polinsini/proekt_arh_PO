@@ -1,0 +1,4 @@
+# Виртуальные окружения Python (например, gateway/.venv/ и lab2/.venv/)
+.venv/
+.env
+.env.example

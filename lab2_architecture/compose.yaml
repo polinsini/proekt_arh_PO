@@ -1,0 +1,24 @@
+services:
+  gateway:
+    build: ./gateway
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8010}:8000"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      DEMO_USER: ${DEMO_USER:-student}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in .env}
+      LAB2_URL: http://lab2:8002
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Set INTERNAL_TOKEN in .env}
+    depends_on: [lab2]
+    networks: [default, db]
+  lab2:
+    build: ./lab2
+    environment:
+      NEO4J_URL: ${NEO4J_URL:-bolt://practice01-neo4j:7687}
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Set INTERNAL_TOKEN in .env}
+    networks: [default, db]
+networks:
+  db:
+    external: true
+    name: ${DB_NETWORK:?Set DB_NETWORK in .env}
